@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Acesso Nível 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/levels.css') }}">
+</head>
+<body class="level-page nivel1">
+  <main>
+    <h1>Acesso Nível 1</h1>
+    <p><strong>Nível 1:</strong> Acesso concedido a indivíduos com permissão Geral.</p>
+    <!-- imagem do usuário (variável enviada pelo Flask) -->
+    <img class="user-photo" src="{{ url_for('static', filename='saved/' + digital) }}" alt="Foto de {{ nome }}">
+    
+    <p>Bem-vindo, <strong>{{ nome }}</strong>.</p>
+
+    <a class="btn-back" href="/">⬅ Voltar ao Menu Principal</a>
+  </main>
+</body>
+</html>

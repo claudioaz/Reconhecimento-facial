@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <title>Bem-vindo!</title>
+</head>
+<body>
+  <main>
+    <h1>Bem-vindo, {{ nome }}!</h1>
+    <h2>Seu nível de acesso é: {{ nivel }}</h2>
+    <div id="processo">
+      <h3>Rosto Cadastrado</h3>
+      <img src="{{ url_for('static', filename='saved/' + digital) }}" alt="Rosto cadastrado">
+    </div>
+    <a href="/">⬅ Voltar</a>
+  </main>
+</body>
+</html>

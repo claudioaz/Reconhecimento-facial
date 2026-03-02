@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Autenticar com Webcam</title>
+  <link rel="stylesheet" href="../static/css/main.css">
+</head>
+<body>
+  <main>
+    <h1>Autenticação Facial </h1>
+    <video id="video" width="480" height="360" autoplay></video><br>
+    <button onclick="capturar()">Verificar Acesso</button>
+    <p id="resultado"></p>
+    <a href="/">Voltar</a>
+  </main>
+
+  <script>
+    const video = document.getElementById("video");
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => video.srcObject = stream);
+
+    function capturar() {
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imagem = canvas.toDataURL("image/jpeg");
+
+      fetch("/verificar", {
+        method: "POST",
+        body: new URLSearchParams({ imagem })
+      })
+      .then(res => res.json())
+      .then(data => {
+        const resDiv = document.getElementById("resultado");
+        if (data.success) {
+          resDiv.innerText = `Acesso concedido a ${data.nome}`;
+          window.location.href = `/autenticado/${data.nome}/${data.nivel}/${data.digital}`;
+        } else {
+          resDiv.innerText = ` ${data.mensagem}`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

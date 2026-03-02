@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastrar Usuário</title>
+  <link rel="stylesheet" href="../static/css/main.css">
+</head>
+<body>
+  <main>
+    <h1>Cadastro</h1>
+    <form action="/upload_cadastro" method="POST" enctype="multipart/form-data">
+      <input type="text" name="nome" placeholder="Nome" required><br>
+      <label>Nível de acesso:</label>
+      <select name="nivel" required>
+        <option value="1">1-Geral</option>
+        <option value="2">2-Diretor</option>
+        <option value="3">3- Ministro</option>
+      </select><br><br>
+      <input type="file" name="imagem" accept="image/*" required><br><br>
+      <button type="submit">Cadastrar</button>
+    </form>
+    <a href="/">⬅ Voltar</a>
+  </main>
+</body>
+</html>

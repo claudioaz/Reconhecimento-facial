@@ -1,0 +1,77 @@
+/* levels.css - estilos específicos para as páginas de Nível */
+body.level-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom right, #d0f0c0, #a5d6a7); /* mantém a vibe do main.css */
+  font-family: Arial, sans-serif;
+}
+
+/* Contêiner principal das páginas de nível */
+body.level-page main {
+  width: 90%;
+  max-width: 900px;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  text-align: center;
+
+  /* layout vertical (em pé) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* título */
+body.level-page h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #154d2e;
+}
+
+/* descrição / parágrafos */
+body.level-page p {
+  margin: 0;
+  font-size: 1rem;
+  color: #111;
+  line-height: 1.4;
+}
+
+/* imagem do usuário - formato circular e centralizado */
+body.level-page img.user-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  border: 4px solid rgba(0,0,0,0.04);
+}
+
+/* botão/ link voltar */
+body.level-page a.btn-back {
+  margin-top: 10px;
+  display: inline-block;
+  padding: 10px 18px;
+  text-decoration: none;
+  border-radius: 10px;
+  background-color: #388e3c;
+  color: #fff;
+}
+body.level-page a.btn-back:hover {
+  background-color: #1b5e20;
+}
+
+/* pequenas diferenças de cor por nível (opcional) */
+body.level-page.nivel1 main { border-top: 6px solid #66bb6a; }
+body.level-page.nivel2 main { border-top: 6px solid #1976d2; }
+body.level-page.nivel3 main { border-top: 6px solid #f9a825; }
+
+/* responsivo: em telas pequenas reduz o tamanho da imagem e do card */
+@media (max-width: 520px) {
+  body.level-page main { padding: 20px; }
+  body.level-page img.user-photo { width: 120px; height: 120px; }
+}

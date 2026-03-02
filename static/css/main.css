@@ -1,0 +1,35 @@
+body {
+  background: linear-gradient(to bottom right, #d0f0c0, #a5d6a7);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+main {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+h1 {
+  color: #1b5e20;
+}
+
+a, button {
+  margin-top: 15px;
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 20px;
+  background-color: #388e3c;
+  color: white;
+  border-radius: 10px;
+}
+
+a:hover, button:hover {
+  background-color: #1b5e20;
+}
+
