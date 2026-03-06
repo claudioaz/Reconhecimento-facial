@@ -51,7 +51,7 @@ def verificar_rosto():
     np_arr = np.frombuffer(imagem_bytes, np.uint8)
     frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
 
-    # Processar rosto
+    # Processar rostos
     rostos_loc = face_recognition.face_locations(frame)
     encodings = face_recognition.face_encodings(frame, rostos_loc)
 

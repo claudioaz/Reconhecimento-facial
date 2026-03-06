@@ -108,7 +108,7 @@ def upload_cadastro():
     return render_template("sucesso.html", mensagem=f"Usuário '{nome}' cadastrado com sucesso!")
 
 
-# ROTA - AUTENTICAÇÃO (WEBCAM)
+# ROTA DE AUTENTICAÇÃO (WEBCAM)
 @app.route("/verificar", methods=["POST"])
 def verificar():
     """Recebe imagem da webcam em base64 e compara"""
